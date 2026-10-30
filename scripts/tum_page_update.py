@@ -45,11 +45,15 @@ def main():
         """ + m.group(3),
          "research area list")
 
-    # 2. Link to the personal website right under the profile card
-    once(r"(<h2>\s*Research\s+Area)",
-         lambda m: ("<p style=\"margin: 12px 0 18px\">For up-to-date research, publications and student topics see my personal website: "
-                    f"<a href=\"{SITE}\"><strong>mikegeo98.github.io</strong></a></p>\n\n" + m.group(1)),
-         "website link above research area")
+    # 2. Link to the personal website right under the profile card.
+    #    The heading may be wrapped in an SSI language switch, so find the <h2 tag that encloses "Research Area".
+    pos = re.search(r"Research\s+Area", s)
+    h2 = s.rfind("<h2", 0, pos.start()) if pos else -1
+    if h2 < 0 or "</h2>" in s[h2:pos.start()]:
+        print("ABORT: edit 'website link above research area' could not find the enclosing <h2>. Nothing written."); sys.exit(1)
+    s = (s[:h2] + "<p style=\"margin: 12px 0 18px\">For up-to-date research, publications and student topics see my personal website: "
+         + f"<a href=\"{SITE}\"><strong>mikegeo98.github.io</strong></a></p>\n\n" + s[h2:])
+    log.append("website link above research area")
 
     # 3. Publications: stale links and typos
     once(r"Mateusz, Gienieczko", "Mateusz Gienieczko", "stray comma in author list")
