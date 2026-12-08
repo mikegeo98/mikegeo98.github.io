@@ -13,7 +13,7 @@ Personal academic page. Plain HTML/CSS/JS, no build step.
 
 ## Updating
 
-- News: keep to the latest 4-5 items.
+- News: show the latest 5 items; move older ones to the top of the "Older news" list below them (never delete).
 - New paper: add an entry under the right year in Publications (with a `dir` tag), and link it from the matching direction in Research.
 - New thesis: add a row under Ongoing in Students; move it to Completed with the year when done.
 - CV: replace `cv.pdf`.
